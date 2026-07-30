@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+.file-versions/
+.od-skills/
+*.artifact.json
+/image*.png
+/evaluaciones pasadas/

@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Ejercicios basados en evaluaciones reales de Ciencias Actuariales de la UCR, sin reducir artificialmente su dificultad.">
+  <title>Ejercicios reales · Ciencias Actuariales UCR</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true,
+        packages: {'[+]': ['ams']}
+      },
+      chtml: {
+        scale: 1,
+        mtextInheritFont: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+  <style>
+    :root {
+      --ink: oklch(0.15 0.018 165);
+      --ink-2: oklch(0.20 0.025 163);
+      --paper: oklch(0.96 0.008 150);
+      --white: oklch(0.99 0.003 150);
+      --gray-100: oklch(0.91 0.012 155);
+      --gray-300: oklch(0.72 0.018 155);
+      --gray-500: oklch(0.53 0.025 155);
+      --line: oklch(0.31 0.025 160);
+      --ucr: oklch(0.72 0.075 155);
+      --warning: oklch(0.63 0.13 45);
+      --display: "PPTelegraf", "Schibsted Grotesk", system-ui, sans-serif;
+      --body: "Schibsted Grotesk", system-ui, sans-serif;
+      --mono: "MonoblockDemo", "SFMono-Regular", Consolas, monospace;
+      --pad: max(clamp(20px, 4vw, 68px), env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--ink); }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.58 var(--body);
+    }
+    h1, h2, h3, p { overflow-wrap: break-word; }
+    h1, h2, h3 { font-family: var(--display); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--ucr); outline-offset: 4px; }
+    ::selection { background: var(--ucr); color: var(--ink); }
+
+    mjx-container[jax="CHTML"] {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: .12em;
+    }
+    mjx-container[display="true"] {
+      margin: .8em 0 !important;
+      text-align: left !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: 12px;
+      left: 12px;
+      transform: translateY(-180%);
+      padding: 12px 16px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px var(--pad);
+      background: var(--ink);
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      color: var(--white);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .brand-lockup img { width: 70px; height: auto; }
+    .brand-lockup__text { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.35); }
+    .brand-lockup__text b,
+    .brand-lockup__text span { display: block; }
+    .brand-lockup__text b { font: 800 11px/1.15 var(--mono); letter-spacing: .08em; }
+    .brand-lockup__text span { margin-top: 4px; color: var(--gray-300); font: 600 10px/1.1 var(--mono); text-transform: uppercase; }
+    .main-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
+.main-nav a {
+  font: 700 11px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.main-nav a:not(.nav-cta) {
+  color: var(--gray-300);
+}    .main-nav a:hover { color: var(--white); }
+    .nav-cta {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 18px;
+      border: 1px solid var(--ucr);
+      background: var(--ucr);
+      color: var(--ink);
+      box-shadow: 0 7px 24px rgba(0,0,0,.28);
+    }
+    .nav-active {
+      border-color: var(--white) !important;
+      background: transparent !important;
+      color: var(--white) !important;
+      box-shadow: none !important;
+    }
+
+    .exercise-hero {
+      position: relative;
+      min-height: calc(100svh - 93px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(400px, .76fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 118px);
+      padding: clamp(70px, 9vh, 108px) var(--pad);
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--white);
+    }
+    .exercise-hero::after {
+      position: absolute;
+      inset: 0 41% 0 auto;
+      width: 1px;
+      background: var(--line);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-copy,
+    .hero-workbench { position: relative; z-index: 1; min-width: 0; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ucr);
+      font: 800 10px/1.2 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .kicker::before { width: 36px; height: 2px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 8ch;
+      margin: 28px 0 34px;
+      font: 900 clamp(62px, 9.5vw, 132px)/.79 var(--display);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+    .exercise-hero h1 span { display: block; white-space: nowrap; }
+    .hero-lede {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--gray-100);
+      font-size: clamp(18px, 1.7vw, 24px);
+    }
+    .hero-proof {
+      max-width: 58ch;
+      margin: 30px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--gray-300);
+      font: 700 10px/1.6 var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .hero-workbench {
+      align-self: stretch;
+      display: grid;
+      grid-template-rows: auto minmax(180px, 1fr) auto auto;
+      border: 1px solid var(--line);
+      background: var(--ink-2);
+      box-shadow: 18px 18px 0 color-mix(in oklch, var(--ucr) 18%, transparent);
+    }
+    .workbench-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--gray-300);
+      font: 800 9px/1.3 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-equation {
+      display: grid;
+      align-content: center;
+      padding: clamp(30px, 4vw, 58px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-equation span {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--gray-300);
+      font: 700 9px/1.4 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-equation .hero-math {
+      color: var(--ucr);
+      font-size: clamp(22px, 2.7vw, 42px);
+    }
+    .hero-equation p {
+      max-width: 38ch;
+      margin: 24px 0 0;
+      color: var(--gray-300);
+      font-size: 14px;
+    }
+    .hero-note {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--gray-100);
+    }
+    .hero-note b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ucr);
+      font: 800 9px/1.3 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-note p { margin: 0; font-size: 13px; }
+    .hero-tasks__label {
+      display: block;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--gray-300);
+      font: 800 9px/1.3 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .hero-actions span {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 10px 8px;
+      border-right: 1px solid var(--line);
+      color: var(--gray-300);
+      font: 800 8px/1.3 var(--mono);
+      letter-spacing: .05em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .hero-actions span:last-child { border-right: 0; }
+    .hero-mobile-tasks { display: none; }
+
+    .course-index {
+      position: sticky;
+      z-index: 30;
+      top: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--paper);
+      border-bottom: 1px solid oklch(0.76 0.02 155);
+      box-shadow: 0 10px 28px rgba(7,17,15,.08);
+    }
+    .course-index a {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-right: 1px solid oklch(0.76 0.02 155);
+      font: 800 10px/1.25 var(--mono);
+      letter-spacing: .07em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .course-index a:last-child { border-right: 0; }
+    .course-index a:hover { background: var(--ucr); }
+
+    .intro-note {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(320px, 1.28fr);
+      gap: clamp(34px, 8vw, 130px);
+      padding: clamp(74px, 9vw, 130px) var(--pad);
+      background: var(--ucr);
+    }
+    .intro-note h2 {
+      max-width: 10ch;
+      margin: 0;
+      font: 900 clamp(42px, 6vw, 82px)/.86 var(--display);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+    .intro-note__copy { max-width: 68ch; }
+    .intro-note__copy p { margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 21px); }
+    .intro-note__copy small {
+      display: block;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(7,17,15,.32);
+      font: 700 10px/1.5 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .exercise {
+      scroll-margin-top: 62px;
+      display: grid;
+      grid-template-columns: minmax(340px, .68fr) minmax(0, 1.32fr);
+      max-width: 100%;
+      min-height: 100svh;
+      border-bottom: 1px solid oklch(0.76 0.02 155);
+    }
+    .exercise > * { min-width: 0; }
+    .exercise__aside {
+      position: relative;
+      padding: clamp(52px, 7vw, 96px) var(--pad);
+      background: var(--ink);
+      color: var(--white);
+      border-right: 1px solid var(--line);
+    }
+    .exercise__aside-inner { position: sticky; top: 104px; }
+    .exercise__code {
+      display: block;
+      margin-bottom: 34px;
+      color: var(--ucr);
+      font: 800 11px/1 var(--mono);
+      letter-spacing: .1em;
+    }
+    .exercise__aside h2 {
+      max-width: 100%;
+      margin: 0 0 28px;
+      font: 900 clamp(32px, 2.5vw, 48px)/.9 var(--display);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      overflow-wrap: normal;
+      hyphens: none;
+    }
+    .exercise__aside p { max-width: 32ch; margin: 0; color: var(--gray-300); font-size: 15px; }
+    .source-label {
+      display: block;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--gray-500);
+      font: 700 9px/1.5 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .exercise__body {
+      padding: clamp(58px, 8vw, 118px) clamp(24px, 7vw, 112px);
+      background: var(--paper);
+    }
+    .example { max-width: 82ch; }
+    .example + .example {
+      margin-top: clamp(80px, 10vw, 150px);
+      padding-top: clamp(60px, 7vw, 96px);
+      border-top: 1px solid var(--ink);
+    }
+    .example__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 20px;
+      color: var(--gray-500);
+      font: 800 9px/1.4 var(--mono);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .difficulty {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 9px;
+      border: 1px solid currentColor;
+      color: var(--warning);
+    }
+    .problem-title {
+      max-width: 19ch;
+      margin: 0 0 34px;
+      font: 900 clamp(34px, 4.7vw, 68px)/.96 var(--display);
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .plain-language {
+      max-width: 76ch;
+      margin: 0 0 34px;
+      padding: 20px 22px;
+      background: color-mix(in oklch, var(--ucr) 24%, var(--paper));
+      font-size: 17px;
+    }
+    .plain-language b {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .problem-statement {
+      max-width: 78ch;
+      margin-bottom: 38px;
+      font-size: clamp(17px, 1.45vw, 21px);
+    }
+    .problem-statement p { margin: 0 0 16px; }
+    .exam-block {
+      max-width: 78ch;
+      margin: 34px 0;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid oklch(0.72 0.018 155);
+      background: var(--white);
+      box-shadow: 12px 14px 0 color-mix(in oklch, var(--ucr) 34%, var(--paper));
+    }
+    .exam-block > p:first-child { margin-top: 0; }
+    .exam-block > p:last-child { margin-bottom: 0; }
+    .exam-block ol,
+    .exam-block ul { padding-left: 24px; }
+    .exam-block li { margin: 12px 0; }
+    .exam-block h3 {
+      margin: 0 0 20px;
+      font: 900 22px/1 var(--display);
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+    }
+    .math-board {
+      max-width: 78ch;
+      margin: 34px 0;
+      padding: clamp(24px, 4vw, 44px);
+      overflow-x: auto;
+      background: var(--ink);
+      color: var(--ucr);
+      box-shadow: 14px 16px 0 color-mix(in oklch, var(--ucr) 40%, var(--paper));
+    }
+    .math-board mjx-container { color: var(--ucr); }
+    .math-board pre {
+      margin: 0;
+      color: var(--ucr);
+      font: 700 14px/1.65 var(--mono);
+      white-space: pre;
+      tab-size: 2;
+    }
+    .math-board code { font-family: inherit; }
+    .technical-sample {
+      max-width: 78ch;
+      margin: 34px 0 54px;
+      box-shadow: 14px 16px 0 color-mix(in oklch, var(--ucr) 40%, var(--paper));
+    }
+    .technical-sample .math-board {
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+    }
+    .technical-sample__caption {
+      margin: 0;
+      padding: 18px 20px;
+      border-top: 1px solid color-mix(in oklch, var(--ucr) 42%, var(--ink));
+      background: color-mix(in oklch, var(--ucr) 24%, var(--paper));
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .technical-sample__caption b {
+      font: 800 10px/1.4 var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .task-list {
+      max-width: 76ch;
+      margin: 36px 0 54px;
+      padding: 0;
+      counter-reset: task;
+      list-style: none;
+    }
+    .task-list li {
+      counter-increment: task;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 18px;
+      padding: 19px 0;
+      border-top: 1px solid oklch(0.76 0.02 155);
+    }
+    .task-list li:last-child { border-bottom: 1px solid oklch(0.76 0.02 155); }
+    .task-list li::before {
+      content: counter(task, decimal-leading-zero);
+      color: var(--gray-500);
+      font: 800 10px/1.6 var(--mono);
+    }
+    .skill-check {
+      max-width: 76ch;
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+      margin: 0 0 38px;
+      padding: 22px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .skill-check b { font: 800 10px/1.4 var(--mono); text-transform: uppercase; }
+    .skill-check p { margin: 0; }
+
+    details {
+      max-width: 76ch;
+      background: var(--white);
+      border-top: 2px solid var(--ucr);
+      box-shadow: 10px 12px 0 color-mix(in oklch, var(--ucr) 28%, var(--paper));
+    }
+    summary {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 20px;
+      color: var(--ink);
+      font: 800 10px/1.4 var(--mono);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { color: var(--gray-500); font-size: 22px; content: "+"; }
+    details[open] summary::after { content: "−"; }
+    .solution {
+      padding: 12px 20px 28px;
+      border-top: 1px solid oklch(0.82 0.015 155);
+    }
+    .solution h3 {
+      margin: 24px 0 12px;
+      font: 900 20px/1 var(--display);
+      text-transform: uppercase;
+    }
+    .solution p,
+    .solution li { max-width: 70ch; }
+    .solution ol,
+    .solution ul { padding-left: 22px; }
+    .solution li { margin: 0 0 12px; }
+    code {
+      padding: 2px 5px;
+      background: var(--gray-100);
+      font-family: var(--mono);
+      font-size: .9em;
+    }
+    pre code { padding: 0; background: transparent; }
+
+    .close-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 36px;
+      padding: clamp(70px, 9vw, 130px) var(--pad);
+      background: var(--ucr);
+    }
+    .close-section h2 {
+      max-width: 12ch;
+      margin: 0;
+      font: 900 clamp(48px, 7vw, 96px)/.84 var(--display);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+    .close-section a {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      background: var(--ink);
+      color: var(--white);
+      font: 800 10px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .close-section a:hover { background: var(--white); color: var(--ink); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 34px var(--pad) max(34px, env(safe-area-inset-bottom));
+      background: var(--ink);
+      color: var(--gray-300);
+      font: 700 9px/1.5 var(--mono);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .exercise-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 72px;
+      }
+      .exercise-hero::after { display: none; }
+      .hero-workbench { min-height: 500px; }
+      .exercise { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .exercise__aside { border-right: 0; }
+      .exercise__aside-inner { position: static; }
+      .exercise__aside h2 { max-width: 12ch; }
+    }
+
+    @supports (content-visibility: auto) {
+      .exercise {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 900px;
+      }
+    }
+
+    @media (max-width: 640px), (max-height: 520px) and (max-width: 950px) and (pointer: coarse) {
+      /* Header: solo brand + botón de página actual */
+      .site-header { padding-top: 14px; padding-bottom: 14px; }
+      .brand-lockup img { width: 48px; }
+      .brand-lockup__text { padding-left: 10px; }
+      .brand-lockup__text b { font-size: 9px; }
+      .brand-lockup__text span { display: none; }
+      .main-nav a:not(.nav-cta) { display: none; }
+      .nav-cta { min-height: 38px; padding: 0 14px; font-size: 9px; }
+
+      /* Course index: todas las opciones visibles en dos filas */
+      .course-index {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible;
+        position: relative;
+        gap: 0;
+      }
+      .course-index a {
+        min-width: 0;
+        min-height: 54px;
+        padding: 10px 6px;
+        border-right: 1px solid oklch(0.76 0.02 155);
+        border-bottom: 1px solid oklch(0.76 0.02 155);
+      }
+      .course-index a:nth-child(2n) { border-right: 0; }
+      .course-index a:nth-child(n+3) { border-bottom: 0; }
+
+      /* Hero de ejercicios */
+      .exercise-hero {
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 64px var(--pad) 0;
+      }
+      h1 { max-width: 100%; font-size: clamp(40px, 11.5vw, 52px); }
+      .hero-workbench { display: none; }
+      .hero-mobile-tasks {
+        display: block;
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      .hero-mobile-tasks .hero-tasks__label {
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-mobile-tasks .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-mobile-tasks .hero-actions span:nth-child(2) { border-right: 0; }
+      .hero-mobile-tasks .hero-actions span:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+
+      /* Intro note */
+      .intro-note { grid-template-columns: 1fr; }
+      .intro-note h2 { max-width: 11ch; }
+
+      /* Ejercicios */
+      .exercise__body { padding: 52px var(--pad) 72px; }
+      .exercise__aside h2 { max-width: 100%; font-size: clamp(36px, 11vw, 48px); }
+      .problem-title { font-size: clamp(34px, 11vw, 52px); }
+      .skill-check { grid-template-columns: 1fr; gap: 8px; }
+      .math-board {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .exam-block { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+      /* Cierre y footer */
+      .close-section { grid-template-columns: 1fr; }
+      .close-section a { width: 100%; }
+      footer { flex-direction: column; }
+    }
+
+    /* Teléfonos muy pequeños */
+    @media (max-width: 400px) {
+      :root { --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+      .brand-lockup__text { display: none; }
+      h1 { font-size: clamp(38px, 12vw, 50px); }
+      .hero-equation { padding: 24px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-od-id="exercise-header">
+    <a class="brand-lockup" href="index.html" aria-label="Ciencias Actuariales UCR, inicio">
+      <img src="assets/ucr/ucr.svg" alt="UCR" width="223" height="102">
+      <span class="brand-lockup__text">
+        <b>UNIVERSIDAD DE COSTA RICA</b>
+        <span>Escuela de Matemática</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+  <a class="nav-cta" href="index.html#proyectos">Proyectos</a>
+</nav>
+  </header>
+
+  <main id="contenido">
+    <section class="exercise-hero" data-od-id="exercise-hero">
+      <div class="hero-copy">
+        <span class="kicker">Extractos de exámenes</span>
+        <h1 data-od-id="exercise-hero-title"><span>Ejercicios</span><span>Reales</span></h1>
+        <p class="hero-lede">Extrajé estos ejercicios de diversos exámenes que realicé en los primeros tres semestres de la carrera, de manera que es una muestra del razonamiento inicial que exige esta misma.</p>
+        <p class="hero-proof">Sobre todo revisá cómo se evalúa y el tipo de pregunta; podés preguntarle a tu IA de preferencia que lo explique para tu nivel matemático actual, no ocupás saber resolverlos ya</p>
+        <div class="hero-mobile-tasks" aria-label="Tareas presentes en los ejercicios">
+          <span class="hero-tasks__label">Tareas por realizar</span>
+          <div class="hero-actions">
+            <span>Demostrar</span>
+            <span>Modelar</span>
+            <span>Programar</span>
+            <span>Explicar</span>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-workbench" data-od-id="exercise-hero-workbench" aria-label="Ejemplo del razonamiento usado en los ejercicios">
+        <div class="workbench-head">
+          <span>CA0151 · Cálculo</span>
+          <span>Prueba formal</span>
+        </div>
+        <div class="hero-equation">
+          <span>El resultado no es suficiente</span>
+          <div class="hero-math">
+            \[
+              \lim_{x\to 2}\frac{3}{2x-1}=1
+            \]
+          </div>
+          <p>Además de calcular el límite, hay que demostrarlo mediante la definición \(\varepsilon\)-\(\delta\).</p>
+        </div>
+        <div class="hero-note">
+          
+          
+        </div>
+        <div class="hero-tasks">
+          <span class="hero-tasks__label">Tareas por realizar</span>
+          <div class="hero-actions" aria-label="Tareas presentes en la carrera">
+            <span>Demostrar</span>
+            <span>Modelar</span>
+            <span>Programar</span>
+            <span>Explicar</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="course-index" aria-label="Índice de ejercicios" data-od-id="exercise-course-index">
+      <a href="#algebra">Álgebra lineal</a>
+      <a href="#programacion">Programación</a>
+      <a href="#microeconomia">Microeconomía</a>
+      <a href="#datos">Herramientas de datos</a>
+    </nav>
+
+    <section class="intro-note" data-od-id="exercise-method-note">
+      <h2>AVISO</h2>
+      <div class="intro-note__copy">
+        <p>El componente matemático de la carrera es uno de los más fuertes de la universidad. Asimismo, las áreas de economía, programación y análisis de datos son igualmente exigentes.</p>
+        <p>Si querés graduarte en los cuatro años establecidos en el plan de estudios, necesitás comprometerte completamente con la carrera. Parte de ese compromiso es aprender a afrontar malos resultados en exámenes y recuperarte de ellos.</p>
+        
+      </div>
+    </section>
+
+    <section class="exercise" id="calculo" data-od-id="exercise-calculus">
+      <aside class="exercise__aside">
+        <div class="exercise__aside-inner">
+          <span class="exercise__code">CA0151</span>
+          <h2>Cálculo diferencial e integral</h2>
+          <p>Límites, pruebas formales, continuidad, integración, Teorema Fundamental del Cálculo y optimización en problemas de desarrollo.</p>
+        </div>
+      </aside>
+
+      <div class="exercise__body">
+        <article class="example" data-od-id="exercise-calculus-first-exam">
+          <div class="example__meta">
+            <span>Primer examen parcial</span>
+          </div>
+          <h2 class="problem-title">Límites, \(\varepsilon\)-\(\delta\) y continuidad</h2>
+          <p class="plain-language">Cálculo es el primer curso de matemática del plan y una de las primeras experiencias que tendrás al comenzar la carrera. Desde el inicio, los ejercicios no se limitan a obtener un solo resultado, sino también piden demostrar por qué el procedimiento funciona. Ese énfasis en justificar cada paso distingue la formación matemática de Ciencias Actuariales de la que suele encontrarse, por ejemplo, en muchas ingenierías.</p>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <ol>
+              <li>Sea \(a\in\mathbb{R}\). Calcule los límites siguientes. Cuando no exista, justifique la respuesta:
+                \[
+                \begin{aligned}
+                \text{(a)}\;&amp;\lim_{x\to 3}\frac{\sqrt{x+1}-2}{x-3},\\[4pt]
+                \text{(b)}\;&amp;\lim_{x\to a}\frac{\sin x-\sin a}{x-a},\\[4pt]
+                \text{(c)}\;&amp;\lim_{x\to +\infty}\cos\!\left(\frac{4x^3+1}{1+x}\right)\frac{1}{2^x+x},\\[4pt]
+                \text{(d)}\;&amp;\lim_{x\to 1}\frac{x^2-1}{|x-1|}.
+                \end{aligned}
+                \]
+                No se permite utilizar la regla de L’Hôpital.
+              </li>
+              <li>Demuestre mediante la definición formal \((\varepsilon-\delta)\) que
+                \[
+                  \lim_{x\to 2}\frac{3}{2x-1}=1.
+                \]
+              </li>
+              <li>Sean \(m,n\in\mathbb{R}\), con \(n&gt;0\), y considere
+                \[
+                f(x)=
+                \begin{cases}
+                  e^{x/2}, &amp; x&lt;0,\\
+                  1+m(x+1)^2, &amp; 0\le x\le 1,\\
+                  \ln(nx), &amp; x&gt;1.
+                \end{cases}
+                \]
+                Determine los valores de \(m\) y \(n\) para que \(f\) sea continua en todo \(\mathbb{R}\).
+              </li>
+              <li>Sean \(a&lt;b\) y \(f:[a,b]\to[a,b]\) continua. Demuestre que existe \(c\in[a,b]\) tal que
+                \[
+                  f(c)+c=a+b.
+                \]
+              </li>
+            </ol>
+          </div>
+
+        </article>
+
+        <article class="example" data-od-id="exercise-calculus-third-exam">
+          <div class="example__meta">
+            <span>Tercer examen parcial</span>
+          </div>
+          <h2 class="problem-title">Integración, Teorema Fundamental y optimización</h2>
+          
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <ol>
+              <li>Sea \(a&gt;0\). Demuestre, para todo \(n\ge 1\), la fórmula de reducción
+                \[
+                  \int x^n\cos(ax)\,dx
+                  =\frac{x^n}{a}\sin(ax)-\frac{n}{a}\int x^{n-1}\sin(ax)\,dx.
+                \]
+                Utilice luego el resultado para calcular \(\int x\cos x\,dx\).
+              </li>
+              <li>Considere
+                \[
+                  A(x)=\int_x^{\,3\cos x-3}\sqrt[3]{t^2+9}\,dt.
+                \]
+                Calcule \(A'(x)\) y determine
+                \[
+                  \lim_{x\to 0}\frac{A(x)}{x}.
+                \]
+              </li>
+              
+            </ol>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <section class="exercise" id="algebra" data-od-id="exercise-linear-algebra">
+      <aside class="exercise__aside">
+        <div class="exercise__aside-inner">
+          <span class="exercise__code">CA0252</span>
+          <h2>Álgebra lineal</h2>
+          <p>Matrices, transformaciones lineales, bases, espacios ortogonales, producto interno, diagonalización y demostraciones.</p>
+        </div>
+      </aside>
+
+      <div class="exercise__body">
+        <article class="example" data-od-id="exercise-algebra-nilpotent">
+          <div class="example__meta">
+            <span>Tercera prueba corta</span>
+          </div>
+          <h2 class="problem-title">Matrices nilpotentes e inversas</h2>
+          <p class="plain-language">Álgebra lineal es el curso de matemática pesado del segundo semestre, aquí pasás de tratar solo con funciones a trabajar con matrices y diferentes operaciones en todo tipo de espacios vectoriales. Esto conlleva a que generalmente se le dé un enfoque muy demostrativo y no tan calculero, por lo que conviene haber practicado bastante esta parte demostrativa en Cálculo I.</p>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <p>Sea \(A\in M_n(\mathbb{R})\) una matriz que satisface \(A^2=0\).</p>
+            <ol>
+              <li>Demuestre que \(I+A\) es invertible y encuentre su inversa.</li>
+              <li>Encuentre \(X\in M_n(\mathbb{R})\) que satisfaga
+                \[
+                  (X-A)(I+A)=A.
+                \]
+                Simplifique al máximo.
+              </li>
+              <li>Utilice el inciso anterior para encontrar la inversa de
+                \[
+                B=
+                \begin{pmatrix}
+                1&amp;0&amp;0&amp;-3\\
+                0&amp;1&amp;2&amp;-1\\
+                0&amp;0&amp;1&amp;0\\
+                0&amp;0&amp;0&amp;1
+                \end{pmatrix}.
+                \]
+              </li>
+            </ol>
+          </div>
+
+        </article>
+
+        <article class="example" data-od-id="exercise-algebra-full-exam">
+          <div class="example__meta">
+            <span>Primer examen parcial</span>
+          </div>
+          <h2 class="problem-title">Transformaciones lineales, ortogonalidad y diagonalización</h2>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <ol>
+              <li>Sean \(\alpha,\beta,\gamma\in\mathbb{R}\) y
+                \[
+                  T:\mathbb{R}_2[X]\longrightarrow\mathbb{R}^3,
+                  \qquad
+                  T(p)=\bigl(p(\alpha),p(\beta),p(\gamma)\bigr).
+                \]
+                Con \(\mathcal{B}=\{1,X,X^2\}\) y la base canónica \(\mathcal{C}\) de \(\mathbb{R}^3\):
+                <ol>
+                  <li>Encuentre \([T]_{\mathcal{B}}^{\mathcal{C}}\).</li>
+                  <li>Determine condiciones necesarias y suficientes sobre \(\alpha,\beta,\gamma\) para que \(T\) sea invertible.</li>
+                </ol>
+              </li>
+              <li>Sea
+                \[
+                  W=\operatorname{span}\left\{
+                  \begin{pmatrix}1\\0\\2\end{pmatrix},
+                  \begin{pmatrix}1\\-1\\4\end{pmatrix}
+                  \right\}.
+                \]
+                Encuentre una base para \(W^\perp\).
+              </li>
+              <li>En \(V=\mathbb{R}_2[X]\), defina
+                \[
+                  \langle p,q\rangle=p(-1)q(-1)+p(0)q(0)+p(1)q(1).
+                \]
+                Calcule las normas de \(1,X,X^2\), determine los productos internos entre ellos y aplique Gram–Schmidt a \(\{1,X,X^2\}\) para obtener una base ortonormal de \(V\).
+              </li>
+              <li>Determine para cuáles \(a,b,c\in\mathbb{R}\) es diagonalizable
+                \[
+                  M=
+                  \begin{pmatrix}
+                    7&amp;a&amp;b\\
+                    0&amp;1&amp;c\\
+                    0&amp;0&amp;2
+                  \end{pmatrix}.
+                \]
+              </li>
+            </ol>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <section class="exercise" id="programacion" data-od-id="exercise-programming">
+      <aside class="exercise__aside">
+        <div class="exercise__aside-inner">
+          <span class="exercise__code">CI0112</span>
+          <h2>Programación I</h2>
+          <p>Diseño de clases, arreglos y matrices, generación aleatoria, validación de datos, interacción con usuarios y elaboración de reportes.</p>
+        </div>
+      </aside>
+
+      <div class="exercise__body">
+        <article class="example" data-od-id="exercise-programming-question-class">
+          <div class="example__meta">
+            <span>Primer examen</span>
+          </div>
+          <h2 class="problem-title">Clases, generación aleatoria y validación</h2>
+          <p class="plain-language">En Programación I aprendés a traducir un problema en instrucciones que una computadora pueda ejecutar. Esto permite llevar métodos matemáticos y estadísticos al código y trabajar con datos reales. La experiencia del curso consiste en pensar cómo realizar un programa que resuelva específicamente lo que se está pidiendo. Por tanto, el razonamiento es muy diferente al desarrollado en los cursos anteriores, pues hay que aprender a jugar con el lenguaje para encontrar una solución adecuada.</p>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación, parte 1</h3>
+            <p>Construya en Java una clase que genere preguntas de selección única para una prueba diagnóstica de matemática básica.</p>
+            <ol>
+              <li>Guarde la operación, los dos operandos, el resultado, el enunciado, las cuatro opciones y la posición de la respuesta correcta.</li>
+              <li>Seleccione aleatoriamente entre suma, resta, multiplicación y división.</li>
+              <li>Genere operandos entre 0 y 100 y cumpla estas condiciones:
+                <ul>
+                  <li>la resta no puede producir resultados negativos;</li>
+                  <li>la división debe usar un divisor distinto de cero y producir un cociente entero;</li>
+                  <li>las sumas y multiplicaciones pueden dar resultados mayores que 100.</li>
+                </ul>
+              </li>
+              <li>Redacte el enunciado en español con el nombre de la operación y las palabras “más”, “menos”, “por” o “entre”, según corresponda.</li>
+              <li>Genere una respuesta correcta y dos distractores distintos y creíbles. Distribuya esas tres opciones aleatoriamente entre las posiciones 1, 2 y 3; la opción 4 debe ser “No sabe o no responde”.</li>
+              <li>Incluya un método que reciba la opción elegida y determine si la respuesta es correcta.</li>
+            </ol>
+          </div>
+
+          <figure class="technical-sample" data-od-id="programming-question-structure-sample">
+            <div class="math-board">
+<pre><code>// Modelo base para crear y validar una pregunta de selección única.
+public class PreguntaAleatoria {
+    private char operacion;
+    private int operando1;
+    private int operando2;
+    private int resultado;
+    private String enunciado;
+    private int[] opciones = new int[4];
+    private int indiceCorrecta;
+
+    // Faltan el constructor y los métodos de generación y validación.
+}</code></pre>
+            </div>
+            <figcaption class="technical-sample__caption"><b>Qué muestra:</b> la información que debe guardar cada pregunta. Sirve como punto de partida para programar la generación de operaciones, las cuatro opciones y la validación de la respuesta elegida.</figcaption>
+          </figure>
+
+        </article>
+
+        <article class="example" data-od-id="exercise-programming-full-system">
+          <div class="example__meta">
+            <span>Primer examen</span>
+          </div>
+          <h2 class="problem-title">Arreglos, matrices y reportes</h2>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación, parte 2</h3>
+            <p>Complete un programa en Java que genere y aplique una prueba diagnóstica de matemática básica a un grupo de estudiantes.</p>
+            <ol>
+              <li>Solicite la cantidad \(N\) de preguntas y la cantidad \(M\) de estudiantes.</li>
+              <li>Diseñe las clases necesarias para representar las preguntas, la prueba y los resultados de cada estudiante.</li>
+              <li>Genere el cuestionario una sola vez. Todas las personas deben responder las mismas preguntas, con las mismas opciones y en el mismo orden.</li>
+              <li>Valide que cada respuesta sea una opción entre 1 y 4 y guarde, para cada estudiante, un arreglo de la forma
+                \[
+                  [\,r_1,r_2,\ldots,r_N\,],
+                \]
+                donde cada \(r_j\in\{0,1\}\) indica si la pregunta \(j\) fue contestada correctamente.</li>
+              <li>Calcule la cantidad de aciertos y la nota sobre 100. La nota debe truncarse al entero; no se redondea.</li>
+              <li>Al finalizar, muestre una tabla con las respuestas, los aciertos y la nota de cada estudiante. Incluya también el promedio del grupo y la cantidad de respuestas correctas obtenidas por cada pregunta.</li>
+              <li>Continúe hasta que las \(M\) personas hayan contestado las \(N\) preguntas.</li>
+            </ol>
+          </div>
+
+          <figure class="technical-sample" data-od-id="programming-application-flow-sample">
+            <div class="math-board">
+<pre><code>// La prueba se genera una sola vez y se reutiliza con todo el grupo.
+Prueba prueba = new Prueba(n);
+Estudiante[] grupo = new Estudiante[m];
+
+// Cada estudiante responde exactamente el mismo cuestionario.
+for (int i = 0; i &lt; m; i++) {
+    grupo[i] = aplicar(prueba, leerEstudiante());
+}
+
+// Los resultados se resumen al terminar todas las aplicaciones.
+imprimirResumen(grupo);
+imprimirPromedio(grupo);
+imprimirAciertosPorPregunta(grupo, n);</code></pre>
+            </div>
+            <figcaption class="technical-sample__caption"><b>Qué muestra:</b> el flujo general del programa. </figcaption>
+          </figure>
+
+        </article>
+      </div>
+    </section>
+
+    <section class="exercise" id="microeconomia" data-od-id="exercise-microeconomics">
+      <aside class="exercise__aside">
+        <div class="exercise__aside-inner">
+          <span class="exercise__code">EC2100</span>
+          <h2>Teoría microeconómica I</h2>
+          <p>Teoría del consumidor, efectos ingreso y sustitución, demandas compensadas, monopolio, discriminación de precios y optimización.</p>
+        </div>
+      </aside>
+
+      <div class="exercise__body">
+        <article class="example" data-od-id="exercise-micro-hicks-slutsky">
+          <div class="example__meta">
+            <span>Primer examen parcial</span>
+          </div>
+          <h2 class="problem-title">Efectos ingreso y sustitución: Hicks y Slutsky</h2>
+          <p class="plain-language">Teoría microeconómica I usa funciones y optimización para estudiar las decisiones de consumidores y empresas. Este es el primer curso fuerte de la facultad de economía (se ponen muy creativos con las evaluaciones) y junto con Teoría macroeconómica I brindan las bases para entender diversos problemas económicos de interés nacional.</p>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <p>Considere un consumidor con utilidad</p>
+            \[
+              u(x,y)=\left(\frac{1}{2}x^{1/2}+\frac{1}{2}y^{1/2}\right)^2.
+            \]
+            <p>Inicialmente \(m=10\), \(p_x=1\) y \(p_y=2\). La canasta óptima inicial es \(A=(x_A,y_A)\). Después, el precio de \(x\) aumenta a \(p_x'=2\) y la nueva canasta óptima es \(C=(x_C,y_C)\).</p>
+            <ol>
+              <li>Derive las demandas marshallianas y calcule las canastas \(A\) y \(C\).</li>
+              <li>Construya una canasta compensada \(B_H\) siguiendo la metodología de Hicks: precios nuevos y utilidad inicial constante.</li>
+              <li>Construya una canasta compensada \(B_S\) siguiendo la metodología de Slutsky: precios nuevos e ingreso suficiente para adquirir la canasta inicial.</li>
+              <li>Para ambos bienes y ambas metodologías, calcule
+                \[
+                  ET=C-A,\qquad ES=B-A,\qquad EI=C-B.
+                \]
+              </li>
+              <li>Interprete los signos de \(ET\), \(ES\) y \(EI\), e indique qué sugieren sobre si \(x\) y \(y\) son bienes normales o inferiores.</li>
+            </ol>
+          </div>
+
+        </article>
+
+        <article class="example" data-od-id="exercise-micro-monopoly">
+          <div class="example__meta">
+            <span>Segundo examen parcial</span>
+          </div>
+          <h2 class="problem-title">Monopolio y discriminación de precios</h2>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <p>Un monopolista tiene costo total</p>
+            \[
+              CT(Q)=\frac{Q^2}{2},\qquad Q=Q_1+Q_2,
+            \]
+            <p>y enfrenta las demandas inversas</p>
+            \[
+              P_1=\alpha-Q_1,\qquad P_2=\beta-Q_2,
+              \qquad \alpha&gt;\beta&gt;0.
+            \]
+            <ol>
+              <li>Suponga que el monopolista debe cobrar un precio único. Construya la demanda de mercado por tramos y encuentre precios y cantidades de equilibrio. Indique las condiciones sobre \(\alpha\) y \(\beta\) bajo las cuales vende a ambos consumidores.</li>
+              <li>Suponga ahora que puede discriminar precios sin arbitraje. Encuentre \((Q_1,Q_2,P_1,P_2)\) y las condiciones para que ambas cantidades sean no negativas.</li>
+              <li>Compare producción, precios y beneficios en ambos regímenes. Explique por qué no es correcto resolver cada mercado ignorando que el costo depende de \(Q_1+Q_2\).</li>
+            </ol>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <section class="exercise" id="datos" data-od-id="exercise-data-tools">
+      <aside class="exercise__aside">
+        <div class="exercise__aside-inner">
+          <span class="exercise__code">CA0204</span>
+          <h2>Herramientas de ciencia de datos I</h2>
+          <p>Importación y limpieza de datos, transformación de tablas, visualización, Git, R y Excel.</p>
+        </div>
+      </aside>
+
+      <div class="exercise__body">
+        <article class="example" data-od-id="exercise-data-migrations">
+          <div class="example__meta">
+            <span>Primer examen parcial</span>
+          </div>
+          <h2 class="problem-title">Limpieza, transformación y visualización de datos</h2>
+          <p class="plain-language">En Herramientas de ciencia de datos trabajás con archivos, código y control de versiones para preparar análisis. El curso combina práctica técnica con interpretación, de manera que no solo hay que tratar los datos, sino también explicar qué muestran los resultados.</p>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <ol>
+              <li>Importe el archivo Excel y convierta las columnas de años a formato largo con las variables <code>País</code>, <code>Código</code>, <code>Fecha</code> y <code>Migraciones</code>.</li>
+              <li>Convierta <code>Fecha</code> a numérica y exprese <code>Migraciones</code> en miles de personas.</li>
+              <li>Seleccione Costa Rica, Bélgica y Brasil en 2024 y ordene el resultado de mayor a menor migración neta.</li>
+              <li>Construya un gráfico temporal para todos los países, procurando que las etiquetas, escalas y paneles permitan comparar tendencias.</li>
+              <li>Elija dos países y responda: tendencia de los últimos diez años, posible efecto de la pandemia y cambios necesarios para actualizar el análisis con nuevos datos.</li>
+            </ol>
+          </div>
+
+          <figure class="technical-sample" data-od-id="data-wide-table-sample">
+            <div class="math-board">
+<pre><code># Datos de entrada: cada año ocupa una columna distinta.
+País         Código   2000     2001      ...   2024
+Costa Rica   CRI       8026     7119      ...    967
+Bélgica      BEL      13952    34924      ...  36243
+Belice       BLZ       1675     1640      ...    490
+Brasil       BRA     -45800   -51600      ... -225510</code></pre>
+            </div>
+            <figcaption class="technical-sample__caption"><b>Qué muestra:</b> una versión abreviada de cómo se vería la tabla original en Excel</figcaption>
+          </figure>
+
+        </article>
+
+        <article class="example" data-od-id="exercise-data-git-r">
+          <div class="example__meta">
+            <span>Segundo examen PARCIAL</span>
+          </div>
+          <h2 class="problem-title">Git, ramas y funciones en R</h2>
+
+          <div class="exam-block">
+            <h3>Fragmento de evaluación</h3>
+            <ol>
+              <li>Explique qué hacen <code>git clone</code>, <code>git config --global user.name</code> y <code>git config --global user.email</code>, y qué problemas aparecen si se omiten.</li>
+              <li>Configure un alias llamado <code>graph</code> para ejecutar
+                <code>git log --pretty=oneline --graph --decorate --all</code>.</li>
+              <li>Cree la rama <code>porcentaje_na</code> y escriba en <code>porcentaje_na.R</code> una función que reciba una matriz \(n\times n\) y retorne:
+                <ul>
+                  <li>el porcentaje de valores <code>NA</code>;</li>
+                  <li>si la matriz es diagonal superior, diagonal inferior o ninguna.</li>
+                </ul>
+              </li>
+              <li>Realice un commit, integre el cambio en <code>master</code>, envíelo al repositorio remoto y elimine la rama de trabajo. Explique qué debería observarse en el gráfico del historial en cada etapa.</li>
+            </ol>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <section class="close-section" data-od-id="exercise-close">
+      <h2>La dificultad también forma parte de la carrera</h2>
+      <a href="index.html">Regresar a la experiencia</a>
+    </section>
+  </main>
+
+  <footer data-od-id="exercise-footer">
+    <span>Todos los créditos a las profesoras y los profesores que elaboraron estos exámenes.</span>
+    <span>Ciencias Actuariales · Universidad de Costa Rica</span>
+  </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
